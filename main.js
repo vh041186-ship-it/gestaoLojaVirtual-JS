@@ -55,12 +55,13 @@ console.log(catalogo.filtroFaixaPreco(loja, 140, 200));
 console.log(catalogo.produtosOrdenadosPorPreco(loja));
 console.log(catalogo.disponibilidade(loja));
 
+//carrinho//
 console.log(compras.adicionarNoCarrinho(loja, 102, 3));
-
+console.log(compras.adicionarNoCarrinho(loja, 101, 2));
 console.log(compras.removerDoCarrinho(102));
-/*
-console.log("Valor total do carrinho R$" + math.CalcularTotal());
 
+console.log("Valor total do carrinho R$" + math.calcularTotal(50));
+/*
 console.log(validarPedido.validarPedido(loja));    
 console.log(pedido.buscarPedido());
 console.log(pedido.pedidosPendentes());

@@ -15,8 +15,8 @@ export function criarPedido(pedido)
             cliente: nome,
             produto: a.nome,
             quantidade: a.quantidade,
-            total: math.CalcularTotal(),
-            status: "Pendente"
+            total: math.calcularTotal(50),
+            status: "Pago"
         }
     })
     pedidos.push(...recebePedido);
