@@ -27,7 +27,7 @@ import * as validCatalogo from "../validators/validationProdutos.js"
       {
         carrinho.push({
             id: produto.id,
-            nome: produto.nome,
+            cliente: produto.idcliente,
             preco: produto.preco,
             quantidade: quantidade
         })

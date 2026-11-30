@@ -56,19 +56,19 @@ console.log(catalogo.produtosOrdenadosPorPreco(loja));
 console.log(catalogo.disponibilidade(loja));
 
 //carrinho//
-console.log(compras.adicionarNoCarrinho(loja, 102, 3));
-console.log(compras.adicionarNoCarrinho(loja, 101, 2));
+console.log(compras.adicionarNoCarrinho(loja, 1, 102, 3));
+console.log(compras.adicionarNoCarrinho(loja, 1, 101, 2));
 console.log(compras.removerDoCarrinho(102));
 
 console.log("Valor total do carrinho R$" + math.calcularTotal(50));
-/*
-console.log(validarPedido.validarPedido(loja));    
+
+console.log(pedido.criarPedidoPedido(loja, 1));    
 console.log(pedido.buscarPedido());
 console.log(pedido.pedidosPendentes());
 console.log(pedido.cancelarPedido());
 console.log("Faturamento");
 console.log("R$" + math.calcularFaturamento());
-
+/*
 console.log("\nRetatorios");
 console.log("Produto mais caro");
 console.log(relatorio.relatorioProdutos(loja));

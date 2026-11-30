@@ -4,15 +4,14 @@ import * as cliente from "./app.js"
 
 export const pedidos = [];
 
-export function criarPedido(pedido)
+export function criarPedido(loja, clienteId)
 {
-    const numero = Math.floor(Math.random() * 100) + 1;
-    const nomeCliente = pedido.clientes.find(n => n.id === 1)
-    const {email, id, ...nome} = nomeCliente
+    const cliente = car.carrinho.find(a => a.id === clienteId)
+    const idPed = Math.floor(Math.random() * 100) + 1;
     const recebePedido = car.carrinho.map(a => {
         return{
-            id: 1,
-            cliente: nome,
+            id: idPed,
+            cliente: cliente,
             produto: a.nome,
             quantidade: a.quantidade,
             total: math.calcularTotal(50),
@@ -25,8 +24,8 @@ export function criarPedido(pedido)
 export function buscarPedido()
 {
     console.log("Pedido encontrado!")
-    const buscar = 1;
-    const buscapedido = pedidos.find(b => b.id === buscar)
+    const buscar = pedidos.id;
+    const buscapedido = pedidos.find(b => b.idPedido === buscar)
     return buscapedido;
 }
 export function pedidosPendentes()
@@ -37,9 +36,9 @@ export function pedidosPendentes()
 }
 export function cancelarPedido()
 {
-    const procurar = 1;
+    const procurar = pedidos.id;
     const pedidoId = pedidos.find(a => a.id === procurar)
-    if(pedidoId.status !== "Cancelado")
+    if(!procurar && pedidoId.status !== "Cancelado")
     {
         console.log("Pedido cancelado");
         pedidoId.status = "Cancelado"
