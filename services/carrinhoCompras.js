@@ -1,25 +1,41 @@
 import * as validCatalogo from "../validators/validationProdutos.js"
 
  export const carrinho = [];
- export function adicionarNoCarrinho(produto)
+ export function adicionarNoCarrinho(loja, idProd, quantidade)
 {
-    if(validCatalogo.validacaoProdutos(produto))
+    if(!Number.isInteger(quantidade) || quantidade <= 0)
     {
-        const quantidade = 3;
-        console.log("Produto adicionado ao carrinho");
-        const itens = produto.produtos.map(a => {
-            return{
-                nome: a.nome,
-                preco: a.preco,
-                quantidade: quantidade           
-            }
-        })
-        carrinho.push(...itens);
-        return carrinho;
+        return false;
     }
-    return console.log("Nao foi possivel adicionar ao carrinho")
+    const produto = loja.produtos.find(a => a.id === idProd)
+    if(!produto)
+    {
+        return false;
+    }
+    if(quantidade > produto.estoque)
+    {
+        return false;
+
+    }
+
+    const itemExistente = carrinho.find(a => a.id === idProd)
+
+        if (itemExistente) {
+        itemExistente.quantidade += quantidade;
+      }
+      else
+      {
+        carrinho.push({
+            id: produto.id,
+            nome: produto.nome,
+            preco: produto.preco,
+            quantidade: quantidade
+        })
+      }
+      return carrinho;
 }
-export function removerDoCarrinho(produto)
+
+export function removerDoCarrinho(id)
 {
     if(carrinho.length === 0)
     {
@@ -27,13 +43,13 @@ export function removerDoCarrinho(produto)
         return carrinho;
     }
     console.log("Produto removido com sucesso!")
-    const itemRemover = "Mouse gamer";
-    const indice = carrinho.findIndex(p => p.nome === itemRemover)
+    const itemRemover = id;
+    const indice = carrinho.findIndex(p => p.id === itemRemover)
     if(indice !== -1)
     {
         carrinho.splice(indice, 1)
         return carrinho;
     }
-    return console.log("Produto não encontrado!");   
+    return carrinho;   
 }
 

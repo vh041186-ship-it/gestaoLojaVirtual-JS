@@ -36,9 +36,12 @@ import * as validarPedido from "./validators/validatorPedido.js";
 import * as relatorio from "./services/relatorio.js";
 
 //validacoes//
-console.log(valid.validarNome(loja));
-console.log(valid.validarEmail(loja));
-console.log(app.buscarCliente(loja));
+
+loja.clientes.forEach(a => {
+    console.log(valid.validarNome(a.nome));
+    console.log(valid.validarEmail(a.email));
+});
+console.log(app.buscarCliente(loja, 1));
 
 //dados publicos//
 console.log("Dados Publicos");
@@ -46,15 +49,16 @@ console.log(app.dadosPublicos(loja));
 
 //lista de produtos//
 console.log(catalogo.listaProdutos(loja));
-console.log(catalogo.buscaProduto(loja));
-
-console.log(catalogo.filtroCategoria(loja));
-console.log(catalogo.filtroFaixaPreco(loja));
+console.log(catalogo.buscaProduto(loja, "Mouse gamer"));
+console.log(catalogo.filtroCategoria(loja, "Periféricos"));
+console.log(catalogo.filtroFaixaPreco(loja, 140, 200));
 console.log(catalogo.produtosOrdenadosPorPreco(loja));
 console.log(catalogo.disponibilidade(loja));
 
-console.log(compras.adicionarNoCarrinho(loja));
-console.log(compras.removerDoCarrinho(loja));
+console.log(compras.adicionarNoCarrinho(loja, 102, 3));
+
+console.log(compras.removerDoCarrinho(102));
+/*
 console.log("Valor total do carrinho R$" + math.CalcularTotal());
 
 console.log(validarPedido.validarPedido(loja));    
@@ -75,3 +79,4 @@ console.log("Pedidos em andamento");
 console.log(relatorio.emAndamento());
 console.log("Produtos mais vendido");
 console.log(relatorio.produtoMaisVendido());
+*/

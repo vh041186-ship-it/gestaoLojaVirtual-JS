@@ -18,24 +18,24 @@ export function listaProdutos(produto)
     return console.log("lista de produtos vazia!");
 }
 
-export function buscaProduto(busca)
+export function buscaProduto(busca, nomeProd)
 {
      if(validCatalogo.validandoProduto(busca) && validCatalogo.validacaoProdutos(busca))
      {
         console.log("Buscando produto")
-        const buscarProduto = busca.produtos.find(b => b.nome === "Teclado mecânico")
+        const buscarProduto = busca.produtos.find(b => b.nome === nomeProd)
         const {id, estoque, ...produtoPublico} = buscarProduto;
         return produtoPublico;
      }
 
     return console.log("Nenhum produto encontrado");
 }
-export function filtroCategoria(produto) 
+export function filtroCategoria(produto, categoriaProd) 
 {
     if(validCatalogo.validandoProduto(produto) && validCatalogo.validacaoProdutos(produto))
     {
         console.log("Filtrado por categoria")
-        const filtrados = produto.produtos.filter(a => a.categoria === "Periféricos")
+        const filtrados = produto.produtos.filter(a => a.categoria === categoriaProd)
        const mostrarPublicos = filtrados.map(a => {
         const {id, estoque, ...publicos} = a;
         return publicos 
@@ -44,12 +44,12 @@ export function filtroCategoria(produto)
     }
     return console.log("Nenhum produto encontrado");    
 }
-export function filtroFaixaPreco(produto)
+export function filtroFaixaPreco(produto, min, max)
 {
     if(validCatalogo.validandoProduto(produto) && validCatalogo.validacaoProdutos(produto))
     {
         console.log("Filtrado por faixa de preço");
-        const filtradosPreco = produto.produtos.filter(a =>  a.preco < 200)
+        const filtradosPreco = produto.produtos.filter(a =>  a.preco > min && a.preco < max )
        const mostraPublicos = filtradosPreco.map(a => {
          const {id, estoque, ...publicos} = a;
          return publicos;

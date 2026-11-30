@@ -1,36 +1,33 @@
-export function validarNome(loja)
+export function validarNome(nome)
 {
     const erros = [];
-    loja.clientes.forEach(a => {
-        if(typeof a.nome !== "string" || a.nome.trim() === ""|| a.nome.lenght <= 0)
+        if(typeof nome !== "string" || nome.trim() === ""|| nome.length <= 0)
         {
             erros.push("Nome Invalido");
         }
-    });
     return erros;
 }
-export function validarEmail(loja)
+export function validarEmail(email)
 {
     const erros = [];
-    loja.clientes.forEach(a => {
-        if(typeof a.email !== "string" || a.email.lenght <= 3 || a.email.trim() === "")
+        if(typeof email !== "string" || email.length <= 3 || email.trim() === "")
         {
             erros.push("Formato invalido");
+            return erros;
         }
-        if(!a.email.includes('@') || !a.email.endsWith(".com"))
+        const emailNormalizado = email.trim();
+        const formatoBasico = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNormalizado);
+        if(!formatoBasico)
         {
             erros.push("email invalido");
         }
-    })
     return erros;
 }
 export function validarId(id)
 {
-    id.clientes.forEach(a => {
-        if(typeof a.id !== "number" || !Number.isInteger(a.id) || a.id < 0)
+        if(typeof id !== "number" || !Number.isInteger(id) || id <= 0)
         {
             return false;
         }
-    });
     return true;
 }

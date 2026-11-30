@@ -1,44 +1,43 @@
-export function validandoProduto(array)
+export function validandoProduto(loja)
 {
     const erros = [];
-    if(Array.isArray(array) || array.lenght === 0 )
+    if(!Array.isArray(loja.produtos))
     {
-        erros.push("Nao existe nenhum produto");
+        erros.push("Produtos nao e um array");
         console.log(erros);
+        return false;
+    }
+    if(loja.produtos.length === 0)
+    {
+        erros.push("Não ha nenhum produto");
         return false;
     }
     return true;
 }
-export function validacaoProdutos(prod)
+export function validacaoProdutos(loja)
 {
-    const erros = [];
-    prod.produtos.forEach(p => {
-            if(typeof p.nome !== "string" || p.nome.trim() === "" || p.nome.lenght === 0)
-    {
-        erros.push("Nome do produto invalido");
+if (!validandoProduto(loja)) {
         return false;
     }
-    if(typeof p.id !== "number" || !Number.isInteger(p.id) || p.id <= 0)
-    {
-        erros.push("Id do produto invalido");
-        return false;
-    }
-    if(typeof p.preco !== "number" || !Number.isFinite(p.preco) || p.preco <= 0)
-    {
-        erros.push("O preco e invalido");
-        return false;
-    }
-    if(typeof p.estoque !== "number" || !Number.isInteger(p.estoque) || p.estoque < 0)
-    {
-        erros.push("Quantidade em estoque invalida");
-        return false;
-    }
-    if(typeof p.categoria !== "string" || p.categoria.lenght === 0 || p.categoria.trim() === "")
-    {
-        erros.push("Categoria invalida");
-        return false;
-        
-    }
+
+    return loja.produtos.every(produto => {
+
+        return (
+            typeof produto.nome === "string" &&
+            produto.nome.trim() !== "" &&
+
+            Number.isInteger(produto.id) &&
+            produto.id > 0 &&
+
+            typeof produto.preco === "number" &&
+            Number.isFinite(produto.preco) &&
+            produto.preco > 0 &&
+
+            Number.isInteger(produto.estoque) &&
+            produto.estoque >= 0 &&
+
+            typeof produto.categoria === "string" &&
+            produto.categoria.trim() !== ""
+        );
     });
-    return true;
 }

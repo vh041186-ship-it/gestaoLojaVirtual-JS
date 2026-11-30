@@ -1,14 +1,14 @@
 import * as valid from "../validators/validations.js";
-export function buscarCliente(buscar)
+export function buscarCliente(buscar, idCliente)
 { 
     const erros = [];
-    if(valid.validarId(buscar) === false)
+    if(!valid.validarId(idCliente))
     {
         erros.push = ("Nao encontrado ou id invalido");
         return erros;
     }
     console.log("Cliente encontrado");
-      const busca = buscar.clientes.find(b => b.id === 1)
+      const busca = buscar.clientes.find(b => b.id === idCliente)
       const {id, ...publico} = busca;
         return publico;
 }
