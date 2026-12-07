@@ -72,7 +72,7 @@ console.log(pedido.cancelarPedido(1001));
 
 console.log("Faturamento");
 console.log("R$" + math.calcularFaturamento());
-/*
+
 console.log("\nRetatorios");
 console.log("Produto mais caro");
 console.log(relatorio.relatorioProdutos(loja));
@@ -82,6 +82,5 @@ console.log("Pedidos pagos");
 console.log(relatorio.pedidosPagos());
 console.log("Pedidos em andamento");
 console.log(relatorio.emAndamento());
-*/
 console.log("Produtos mais vendido");
 console.log(relatorio.produtoMaisVendido());
