@@ -1,13 +1,14 @@
 import * as validCatalogo from "../validators/validationProdutos.js"
 
  export const carrinho = [];
- export function adicionarNoCarrinho(loja, idProd, quantidade)
+ export function adicionarNoCarrinho(loja, idProd, idCliente, quantidade)
 {
     if(!Number.isInteger(quantidade) || quantidade <= 0)
     {
         return false;
     }
     const produto = loja.produtos.find(a => a.id === idProd)
+    const cliente = loja.clientes.find(c => c.id === idCliente)
     if(!produto)
     {
         return false;
@@ -15,11 +16,8 @@ import * as validCatalogo from "../validators/validationProdutos.js"
     if(quantidade > produto.estoque)
     {
         return false;
-
     }
-
     const itemExistente = carrinho.find(a => a.id === idProd)
-
         if (itemExistente) {
         itemExistente.quantidade += quantidade;
       }
@@ -27,7 +25,7 @@ import * as validCatalogo from "../validators/validationProdutos.js"
       {
         carrinho.push({
             id: produto.id,
-            cliente: produto.idcliente,
+            cliente: cliente.id,
             preco: produto.preco,
             quantidade: quantidade
         })

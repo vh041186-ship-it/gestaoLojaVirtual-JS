@@ -3,16 +3,16 @@ import * as math from "./math.js"
 import * as cliente from "./app.js"
 
 export const pedidos = [];
-
-export function criarPedido(loja, clienteId)
+car.carrinho
+export function criarPedido(loja, clienteId, idpedido)
 {
     const cliente = car.carrinho.find(a => a.id === clienteId)
     const idPed = Math.floor(Math.random() * 100) + 1;
     const recebePedido = car.carrinho.map(a => {
         return{
-            id: idPed,
-            cliente: cliente,
-            produto: a.nome,
+            id: idpedido,
+            cliente: a.cliente,
+            produto: a.id,
             quantidade: a.quantidade,
             total: math.calcularTotal(50),
             status: "Pago"
@@ -21,11 +21,11 @@ export function criarPedido(loja, clienteId)
     pedidos.push(...recebePedido);
     return pedidos;
 }
-export function buscarPedido()
+export function buscarPedido(id)
 {
     console.log("Pedido encontrado!")
-    const buscar = pedidos.id;
-    const buscapedido = pedidos.find(b => b.idPedido === buscar)
+    const buscar = id;
+    const buscapedido = pedidos.find(b => b.id === buscar)
     return buscapedido;
 }
 export function pedidosPendentes()
@@ -34,15 +34,13 @@ export function pedidosPendentes()
     console.log("Pedidos pendentes")
     return pendentes;
 }
-export function cancelarPedido()
+export function cancelarPedido(idPed)
 {
-    const procurar = pedidos.id;
-    const pedidoId = pedidos.find(a => a.id === procurar)
-    if(!procurar && pedidoId.status !== "Cancelado")
+    if(pedidos.status !== "Cancelado" && pedidos.id === idPed)
     {
         console.log("Pedido cancelado");
-        pedidoId.status = "Cancelado"
-        return pedidos
+        pedidos.status = "Cancelado"
+        return pedidos;
     }
     console.log("Pedido ja esta cancelado");
     return pedidos;
